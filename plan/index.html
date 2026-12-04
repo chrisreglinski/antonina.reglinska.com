@@ -10,7 +10,7 @@
 <style>
 /* VOICE everyday, for a pupil and her family: warm, calm, readable at a glance
    IDEA the printed weekly timetable on the fridge, after the supplied design, title centred
-   PICTURE the timetable itself: five day columns, today ringed, the current lesson lit
+   PICTURE the timetable itself: five day columns, the current lesson lit
    COLOUR cream ground, wine day headers, honey lesson numbers; night is deep wine with cream ink
    TYPE Fraunces for the title and days + Figtree for lessons and times
    LAYOUT laptop: hour column and five day cards; under 1000px: day tabs and one day as a list */
@@ -55,16 +55,13 @@ h1{font:600 clamp(36px,5vw,52px)/1.05 var(--serif);letter-spacing:-.02em;color:v
 .hr span.x{font-size:14px;color:var(--gold);white-space:normal;max-width:9em;line-height:1.25}
 
 .day{background:var(--card);border:1px solid var(--line);border-radius:18px;padding-bottom:12px}
-.day.today{border-color:var(--honey);box-shadow:0 0 0 2px var(--honey)}
-.day h2{margin:0;background:var(--wine);color:#fff8ec;border-radius:17px 17px 0 0;padding:16px 6px 14px;text-align:center;font:600 clamp(18px,2vw,26px)/1.1 var(--serif);overflow-wrap:anywhere}
+.day h2{margin:0;background:var(--wine);color:#fff8ec;border-radius:17px 17px 0 0;padding:16px 4px 14px;text-align:center;font:600 clamp(16px,1.6vw,22px)/1.1 var(--serif);white-space:nowrap}
 .day h2 small{display:block;margin-top:7px;font:700 13px var(--sans);letter-spacing:.03em;color:#f0c46a;white-space:nowrap}
-.day h2 i{font:700 12px var(--sans);font-style:normal;background:#f0c46a;color:#5a1f20;border-radius:20px;padding:2px 8px;margin-left:6px;vertical-align:middle}
 
 .t{margin:0 10px;background:var(--tile);border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8px 6px;transition:background .3s}
 .s{font-weight:700;font-size:clamp(14px,1.35vw,18px);line-height:1.2;overflow-wrap:anywhere;hyphens:auto}
 .s small{display:block;margin-top:4px;font-size:15px;font-weight:600;color:var(--gold);white-space:nowrap}
 .n,.tm{display:none}
-.t.past{opacity:.5}
 .t.now{background:var(--now);box-shadow:inset 0 0 0 2px var(--honey);opacity:1}
 .t.e{background:color-mix(in srgb,var(--tile) 55%,var(--card))}
 
@@ -187,16 +184,10 @@ h1{font:600 clamp(36px,5vw,52px)/1.05 var(--serif);letter-spacing:-.02em;color:v
 
     document.querySelectorAll(".day").forEach((el, di) => {
       const isToday = di === today;
-      el.classList.toggle("today", isToday);
-      const h2 = el.querySelector("h2");
-      const badge = h2.querySelector("i");
-      if (isToday && !badge) h2.querySelector("small").insertAdjacentHTML("beforebegin", "<i>dziś</i>");
-      if (!isToday && badge) badge.remove();
       document.getElementById("tab" + di).classList.toggle("today", isToday);
       const s = isToday ? slots(di) : [];
       el.querySelectorAll(".t").forEach(t => {
         const sl = s.find(o => o.i === +t.dataset.i);
-        t.classList.toggle("past", !!sl && m >= sl.b);
         t.classList.toggle("now", !!sl && m >= sl.a && m < sl.b);
       });
     });
