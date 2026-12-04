@@ -10,7 +10,7 @@
 <style>
 /* VOICE everyday, for a pupil and her family: warm, calm, readable at a glance
    IDEA the printed weekly timetable on the fridge, after the supplied design, title centred
-   PICTURE the timetable itself: five day columns, the current lesson lit
+   PICTURE the timetable itself: five day columns
    COLOUR cream ground, wine day headers, honey lesson numbers; night is deep wine with cream ink
    TYPE Fraunces for the title and days + Figtree for lessons and times
    LAYOUT laptop: hour column and five day cards; under 1000px: day tabs and one day as a list */
@@ -25,7 +25,6 @@
   --honey:light-dark(#d9a443,#e0ae4e);
   --gold:light-dark(#a8782a,#e6bb66);
   --muted:light-dark(#8a6f5c,#c9ad98);
-  --now:light-dark(#fbe6b3,#5b3a1d);
   --serif:"Fraunces",Georgia,"Times New Roman",serif;
   --sans:"Figtree",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 :root[data-theme=light]{color-scheme:light}
@@ -43,7 +42,6 @@ h1{font:600 clamp(36px,5vw,52px)/1.05 var(--serif);letter-spacing:-.02em;color:v
 .tabs button:hover{border-color:var(--honey)}
 .tabs button:focus-visible{outline:3px solid var(--honey);outline-offset:2px}
 .tabs button[aria-selected=true]{background:var(--wine);border-color:var(--wine);color:#fff8ec}
-.tabs button.today::after{content:"";position:absolute;left:50%;bottom:6px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--honey)}
 
 .week{display:grid;grid-template-columns:max-content repeat(5,minmax(0,1fr));grid-template-rows:auto repeat(8,minmax(68px,auto));gap:10px 14px}
 .hours,.day{grid-row:1/-1;display:grid;grid-template-rows:subgrid}
@@ -58,11 +56,10 @@ h1{font:600 clamp(36px,5vw,52px)/1.05 var(--serif);letter-spacing:-.02em;color:v
 .day h2{margin:0;background:var(--wine);color:#fff8ec;border-radius:17px 17px 0 0;padding:16px 4px 14px;text-align:center;font:600 clamp(16px,1.6vw,22px)/1.1 var(--serif);white-space:nowrap}
 .day h2 small{display:block;margin-top:7px;font:700 13px var(--sans);letter-spacing:.03em;color:#f0c46a;white-space:nowrap}
 
-.t{margin:0 10px;background:var(--tile);border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8px 6px;transition:background .3s}
+.t{margin:0 10px;background:var(--tile);border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8px 6px}
 .s{font-weight:700;font-size:clamp(14px,1.35vw,18px);line-height:1.2;overflow-wrap:anywhere;hyphens:auto}
 .s small{display:block;margin-top:4px;font-size:15px;font-weight:600;color:var(--gold);white-space:nowrap}
 .n,.tm{display:none}
-.t.now{background:var(--now);box-shadow:inset 0 0 0 2px var(--honey);opacity:1}
 .t.e{background:color-mix(in srgb,var(--tile) 55%,var(--card))}
 
 @media(max-width:999px){
@@ -85,7 +82,6 @@ h1{font:600 clamp(36px,5vw,52px)/1.05 var(--serif);letter-spacing:-.02em;color:v
   .t{gap:10px;margin-inline:8px}
   .s{font-size:17px}
 }
-@media(prefers-reduced-motion:reduce){.t{transition:none}}
 </style>
 </head>
 <body>
@@ -181,16 +177,6 @@ h1{font:600 clamp(36px,5vw,52px)/1.05 var(--serif);letter-spacing:-.02em;color:v
     const wd = now.getDay();
     const m = now.getHours() * 60 + now.getMinutes();
     const today = wd >= 1 && wd <= 5 ? wd - 1 : -1;
-
-    document.querySelectorAll(".day").forEach((el, di) => {
-      const isToday = di === today;
-      document.getElementById("tab" + di).classList.toggle("today", isToday);
-      const s = isToday ? slots(di) : [];
-      el.querySelectorAll(".t").forEach(t => {
-        const sl = s.find(o => o.i === +t.dataset.i);
-        t.classList.toggle("now", !!sl && m >= sl.a && m < sl.b);
-      });
-    });
 
     // On a phone open the day of the next lesson: today until its last
     // lesson ends, then the next school day
