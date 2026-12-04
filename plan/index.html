@@ -32,7 +32,7 @@
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--sans);overflow-x:clip}
-.wrap{max-width:1240px;margin:0 auto;padding:clamp(28px,4vw,56px) max(4vw,16px) 48px}
+.wrap{max-width:1320px;margin:0 auto;padding:clamp(28px,4vw,56px) max(4vw,16px) 48px}
 
 header{border-top:2px solid var(--title);padding-top:clamp(18px,3vw,30px);margin-bottom:clamp(20px,3vw,34px);text-align:center}
 h1{font:600 clamp(36px,5vw,52px)/1.05 var(--serif);letter-spacing:-.02em;color:var(--title);margin:0}
@@ -43,14 +43,14 @@ h1{font:600 clamp(36px,5vw,52px)/1.05 var(--serif);letter-spacing:-.02em;color:v
 .tabs button:focus-visible{outline:3px solid var(--honey);outline-offset:2px}
 .tabs button[aria-selected=true]{background:var(--wine);border-color:var(--wine);color:#fff8ec}
 
-.week{display:grid;grid-template-columns:max-content repeat(5,minmax(0,1fr));grid-template-rows:auto repeat(8,minmax(68px,auto));gap:10px 14px}
+.week{display:grid;grid-template-columns:max-content repeat(5,minmax(0,1fr));grid-template-rows:auto repeat(8,minmax(68px,auto));gap:10px 12px}
 .hours,.day{grid-row:1/-1;display:grid;grid-template-rows:subgrid}
 .hh{align-self:center;color:var(--gold);font-weight:700;font-size:14px;padding-left:4px}
-.hr{display:flex;align-items:center;gap:12px;padding-right:4px}
+.hr{display:flex;align-items:center;gap:8px}
 .hr b,.n{flex:none;display:grid;place-items:center;border-radius:50%;background:var(--honey);color:#5a1f20;font-weight:700}
-.hr b{width:44px;height:44px;font-size:20px}
-.hr span{font-weight:700;font-size:17px;color:var(--title);white-space:nowrap}
-.hr span.x{font-size:14px;color:var(--gold);white-space:normal;max-width:9em;line-height:1.25}
+.hr b{width:34px;height:34px;font-size:17px}
+.hr span{font-weight:700;font-size:15px;color:var(--title);white-space:nowrap}
+.hr span.x{font-size:13px;color:var(--gold);white-space:normal;max-width:6em;line-height:1.25}
 
 .day{background:var(--card);border:1px solid var(--line);border-radius:18px;padding-bottom:12px}
 .day h2{margin:0;background:var(--wine);color:#fff8ec;border-radius:17px 17px 0 0;padding:16px 4px 14px;text-align:center;font:600 clamp(16px,1.6vw,22px)/1.1 var(--serif);white-space:nowrap}
